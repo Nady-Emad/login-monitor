@@ -1,0 +1,16 @@
+[Unit]
+Description=Login Monitor (gunicorn) - CET322 Track D
+After=network.target postgresql.service
+Wants=postgresql.service
+
+[Service]
+User=loginmonitor
+Group=loginmonitor
+WorkingDirectory=/opt/loginmonitor/app
+EnvironmentFile=/etc/loginmonitor.env
+ExecStart=/opt/loginmonitor/venv/bin/gunicorn --bind 127.0.0.1:8000 --workers 2 --access-logfile - app:app
+Restart=on-failure
+RestartSec=2
+
+[Install]
+WantedBy=multi-user.target

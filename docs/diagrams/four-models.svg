@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE svg
+  PUBLIC '-//W3C//DTD SVG 1.0//EN'
+  'http://www.w3.org/TR/2001/REC-SVG-20010904/DTD/svg10.dtd'>
+<svg width="480" height="205" preserveAspectRatio="xMinYMin meet" viewBox="0 0 480 205" xmlns="http://www.w3.org/2000/svg" version="1.0" fill-rule="evenodd" xmlns:xlink="http://www.w3.org/1999/xlink">
+	<title>...</title>
+	<desc>...</desc>
+	<clipPath id="clip">
+		<rect x="0" y="0" width="480" height="205"/>
+	</clipPath>
+	<g id="group" transform="scale(1,-1) translate(0,-205)" style="clip-path: url(#clip)">
+		<g transform="">
+			<rect x="0" y="8" width="111" height="190" rx="6" ry="6" style="stroke: rgb(33%,25%,54%); stroke-linecap: butt; stroke-width: 1.2; fill: rgb(92%,91%,96%); fill-rule: evenodd;"/>
+			<rect x="0" y="172" width="111" height="26" rx="6" ry="6" style="stroke: rgb(33%,25%,54%); stroke-linecap: butt; stroke-width: 1; fill: rgb(33%,25%,54%); fill-rule: evenodd;"/>
+			<text x="17.060699999999997" y="181" style="font-family: Helvetica-Bold; font-size: 7.4px;fill: rgb(100%,100%,100%); stroke:none;" transform="translate(0,362) scale(1,-1)">1. VIRTUAL MACHINE</text>
+			<rect x="8" y="128" width="95" height="28" rx="4" ry="4" style="stroke: rgb(33%,25%,54%); stroke-linecap: butt; stroke-width: 1; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<text x="41.5608" y="140.02" style="font-family: Helvetica; font-size: 6.6px;fill: rgb(14%,14%,22%); stroke:none;" transform="translate(0,280) scale(1,-1)">Nginx :80</text>
+			<rect x="8" y="80" width="95" height="28" rx="4" ry="4" style="stroke: rgb(33%,25%,54%); stroke-linecap: butt; stroke-width: 1; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<text x="22.0248" y="92.02" style="font-family: Helvetica; font-size: 6.6px;fill: rgb(14%,14%,22%); stroke:none;" transform="translate(0,184) scale(1,-1)">Flask + gunicorn :8000</text>
+			<rect x="8" y="32" width="95" height="28" rx="4" ry="4" style="stroke: rgb(33%,25%,54%); stroke-linecap: butt; stroke-width: 1; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<text x="28.3509" y="44.02" style="font-family: Helvetica; font-size: 6.6px;fill: rgb(14%,14%,22%); stroke:none;" transform="translate(0,88) scale(1,-1)">PostgreSQL :5432</text>
+			<path d="M 55.5,128 L 55.5,109 Z" style="stroke: rgb(33%,25%,54%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<polygon points="55.5 109, 52.5 115, 58.5 115" style="stroke: rgb(33%,25%,54%); stroke-linecap: butt; stroke-width: 1; fill: rgb(33%,25%,54%); fill-rule: evenodd;"/>
+			<path d="M 55.5,80 L 55.5,61 Z" style="stroke: rgb(33%,25%,54%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<polygon points="55.5 61, 52.5 67, 58.5 67" style="stroke: rgb(33%,25%,54%); stroke-linecap: butt; stroke-width: 1; fill: rgb(33%,25%,54%); fill-rule: evenodd;"/>
+			<text x="28.65" y="14" style="font-family: Helvetica; font-size: 6px;fill: rgb(33%,25%,54%); stroke:none;" transform="translate(0,28) scale(1,-1)">http://localhost:8081</text>
+			<rect x="123" y="8" width="111" height="190" rx="6" ry="6" style="stroke: rgb(7%,60%,65%); stroke-linecap: butt; stroke-width: 1.2; fill: rgb(87%,94%,95%); fill-rule: evenodd;"/>
+			<rect x="123" y="172" width="111" height="26" rx="6" ry="6" style="stroke: rgb(7%,60%,65%); stroke-linecap: butt; stroke-width: 1; fill: rgb(7%,60%,65%); fill-rule: evenodd;"/>
+			<text x="149.9249" y="181" style="font-family: Helvetica-Bold; font-size: 7.4px;fill: rgb(100%,100%,100%); stroke:none;" transform="translate(0,362) scale(1,-1)">2. CONTAINERS</text>
+			<rect x="131" y="128" width="95" height="28" rx="4" ry="4" style="stroke: rgb(7%,60%,65%); stroke-linecap: butt; stroke-width: 1; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<text x="153.1923" y="140.02" style="font-family: Helvetica; font-size: 6.6px;fill: rgb(14%,14%,22%); stroke:none;" transform="translate(0,280) scale(1,-1)">Container lm-app</text>
+			<rect x="131" y="80" width="95" height="28" rx="4" ry="4" style="stroke: rgb(7%,60%,65%); stroke-linecap: butt; stroke-width: 1; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<text x="155.0271" y="92.02" style="font-family: Helvetica; font-size: 6.6px;fill: rgb(14%,14%,22%); stroke:none;" transform="translate(0,184) scale(1,-1)">Container lm-db</text>
+			<rect x="131" y="32" width="95" height="28" rx="4" ry="4" style="stroke: rgb(7%,60%,65%); stroke-linecap: butt; stroke-width: 1; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<text x="151.7238" y="44.02" style="font-family: Helvetica; font-size: 6.6px;fill: rgb(14%,14%,22%); stroke:none;" transform="translate(0,88) scale(1,-1)">Volume lm-pgdata</text>
+			<path d="M 178.5,128 L 178.5,109 Z" style="stroke: rgb(7%,60%,65%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<polygon points="178.5 109, 175.5 115, 181.5 115" style="stroke: rgb(7%,60%,65%); stroke-linecap: butt; stroke-width: 1; fill: rgb(7%,60%,65%); fill-rule: evenodd;"/>
+			<path d="M 178.5,80 L 178.5,61 Z" style="stroke: rgb(7%,60%,65%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<polygon points="178.5 61, 175.5 67, 181.5 67" style="stroke: rgb(7%,60%,65%); stroke-linecap: butt; stroke-width: 1; fill: rgb(7%,60%,65%); fill-rule: evenodd;"/>
+			<text x="151.65" y="14" style="font-family: Helvetica; font-size: 6px;fill: rgb(7%,60%,65%); stroke:none;" transform="translate(0,28) scale(1,-1)">http://localhost:8082</text>
+			<rect x="246" y="8" width="111" height="190" rx="6" ry="6" style="stroke: rgb(95%,45%,36%); stroke-linecap: butt; stroke-width: 1.2; fill: rgb(99%,90%,89%); fill-rule: evenodd;"/>
+			<rect x="246" y="172" width="111" height="26" rx="6" ry="6" style="stroke: rgb(95%,45%,36%); stroke-linecap: butt; stroke-width: 1; fill: rgb(95%,45%,36%); fill-rule: evenodd;"/>
+			<text x="271.8963" y="181" style="font-family: Helvetica-Bold; font-size: 7.4px;fill: rgb(100%,100%,100%); stroke:none;" transform="translate(0,362) scale(1,-1)">3. KUBERNETES</text>
+			<rect x="254" y="128" width="95" height="28" rx="4" ry="4" style="stroke: rgb(95%,45%,36%); stroke-linecap: butt; stroke-width: 1; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<text x="271.6086" y="140.02" style="font-family: Helvetica; font-size: 6.6px;fill: rgb(14%,14%,22%); stroke:none;" transform="translate(0,280) scale(1,-1)">Service loginmonitor</text>
+			<rect x="254" y="80" width="95" height="28" rx="4" ry="4" style="stroke: rgb(95%,45%,36%); stroke-linecap: butt; stroke-width: 1; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<text x="281.69010000000003" y="92.02" style="font-family: Helvetica; font-size: 6.6px;fill: rgb(14%,14%,22%); stroke:none;" transform="translate(0,184) scale(1,-1)">2 x Pod (app)</text>
+			<rect x="254" y="32" width="95" height="28" rx="4" ry="4" style="stroke: rgb(95%,45%,36%); stroke-linecap: butt; stroke-width: 1; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<text x="271.5096" y="44.02" style="font-family: Helvetica; font-size: 6.6px;fill: rgb(14%,14%,22%); stroke:none;" transform="translate(0,88) scale(1,-1)">Pod postgres + PVC</text>
+			<path d="M 301.5,128 L 301.5,109 Z" style="stroke: rgb(95%,45%,36%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<polygon points="301.5 109, 298.5 115, 304.5 115" style="stroke: rgb(95%,45%,36%); stroke-linecap: butt; stroke-width: 1; fill: rgb(95%,45%,36%); fill-rule: evenodd;"/>
+			<path d="M 301.5,80 L 301.5,61 Z" style="stroke: rgb(95%,45%,36%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<polygon points="301.5 61, 298.5 67, 304.5 67" style="stroke: rgb(95%,45%,36%); stroke-linecap: butt; stroke-width: 1; fill: rgb(95%,45%,36%); fill-rule: evenodd;"/>
+			<text x="274.65" y="14" style="font-family: Helvetica; font-size: 6px;fill: rgb(95%,45%,36%); stroke:none;" transform="translate(0,28) scale(1,-1)">http://localhost:8083</text>
+			<rect x="369" y="8" width="111" height="190" rx="6" ry="6" style="stroke: rgb(33%,33%,33%); stroke-linecap: butt; stroke-width: 1.2; fill: rgb(94%,94%,96%); fill-rule: evenodd;"/>
+			<rect x="369" y="172" width="111" height="26" rx="6" ry="6" style="stroke: rgb(33%,33%,33%); stroke-linecap: butt; stroke-width: 1; fill: rgb(33%,33%,33%); fill-rule: evenodd;"/>
+			<text x="406.2035" y="181" style="font-family: Helvetica-Bold; font-size: 7.4px;fill: rgb(100%,100%,100%); stroke:none;" transform="translate(0,362) scale(1,-1)">4. HYBRID</text>
+			<rect x="377" y="128" width="95" height="28" rx="4" ry="4" style="stroke: rgb(33%,33%,33%); stroke-linecap: butt; stroke-width: 1; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<text x="391.9422" y="140.02" style="font-family: Helvetica; font-size: 6.6px;fill: rgb(14%,14%,22%); stroke:none;" transform="translate(0,280) scale(1,-1)">K8s Service + 2 x Pod</text>
+			<rect x="377" y="80" width="95" height="28" rx="4" ry="4" style="stroke: rgb(33%,33%,33%); stroke-linecap: butt; stroke-width: 1; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<text x="387.2595" y="92.02" style="font-family: Helvetica; font-size: 6.6px;fill: rgb(14%,14%,22%); stroke:none;" transform="translate(0,184) scale(1,-1)">network to 192.168.56.10</text>
+			<rect x="377" y="32" width="95" height="28" rx="4" ry="4" style="stroke: rgb(33%,33%,33%); stroke-linecap: butt; stroke-width: 1; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<text x="390.5661" y="44.02" style="font-family: Helvetica; font-size: 6.6px;fill: rgb(14%,14%,22%); stroke:none;" transform="translate(0,88) scale(1,-1)">VM: PostgreSQL :5432</text>
+			<path d="M 424.5,128 L 424.5,109 Z" style="stroke: rgb(33%,33%,33%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<polygon points="424.5 109, 421.5 115, 427.5 115" style="stroke: rgb(33%,33%,33%); stroke-linecap: butt; stroke-width: 1; fill: rgb(33%,33%,33%); fill-rule: evenodd;"/>
+			<path d="M 424.5,80 L 424.5,61 Z" style="stroke: rgb(33%,33%,33%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<polygon points="424.5 61, 421.5 67, 427.5 67" style="stroke: rgb(33%,33%,33%); stroke-linecap: butt; stroke-width: 1; fill: rgb(33%,33%,33%); fill-rule: evenodd;"/>
+			<text x="397.65" y="14" style="font-family: Helvetica; font-size: 6px;fill: rgb(33%,33%,33%); stroke:none;" transform="translate(0,28) scale(1,-1)">http://localhost:8084</text>
+		</g>
+	</g>
+</svg>

@@ -1,0 +1,12 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: loginmonitor
+spec:
+  type: NodePort
+  selector:
+    app: loginmonitor
+  ports:
+    - port: 80              # Service port inside the cluster
+      targetPort: 8000      # container port
+      nodePort: 30080       # port on the minikube node

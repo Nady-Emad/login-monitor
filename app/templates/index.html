@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Login Monitor</title>
+  <style>
+    body { font-family: system-ui, Arial, sans-serif; background: #f4f2fa; color: #2b2b3a; margin: 0; }
+    header { background: #56428a; color: #fff; padding: 14px 24px; }
+    main { max-width: 440px; margin: 32px auto; background: #fff; padding: 24px; border-radius: 8px; }
+    label { display: block; margin-top: 12px; font-weight: 600; }
+    input { width: 100%; box-sizing: border-box; padding: 8px; margin-top: 4px; }
+    button { margin-top: 16px; padding: 9px 18px; background: #139aa7; color: #fff; border: 0; border-radius: 4px; cursor: pointer; }
+    .msg { margin-top: 16px; padding: 10px; border-radius: 4px; }
+    .ok { background: #dff3e4; } .bad { background: #fde3df; }
+    footer { text-align: center; font-size: 12px; color: #666; margin-top: 24px; }
+    a { color: #56428a; }
+  </style>
+</head>
+<body>
+  <header><strong>Login Monitor</strong> &nbsp;|&nbsp; CET322 Track D (lab demo)</header>
+  <main>
+    <h2>Sign in to the demo service</h2>
+    <p>Demo users only (synthetic). Every attempt is recorded and repeated failures are flagged.</p>
+    <form method="post" action="/login">
+      <label for="username">Username</label>
+      <input id="username" name="username" autocomplete="off" required>
+      <label for="password">Password</label>
+      <input id="password" name="password" type="password" autocomplete="off" required>
+      <button type="submit">Sign in</button>
+    </form>
+    {% if message %}<div class="msg {{ 'ok' if ok else 'bad' }}">{{ message }}</div>{% endif %}
+    <p><a href="/dashboard">Open the monitoring dashboard</a></p>
+  </main>
+  <footer>Served by: {{ host }}</footer>
+</body>
+</html>

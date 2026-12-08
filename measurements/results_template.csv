@@ -1,0 +1,6 @@
+measure,unit,vm,containers,kubernetes,hybrid,how_measured,machine_specs
+time_to_start,seconds,,,,,"median of 3 runs; definition in report",
+disk_used,MB,,,,,"state what is included",
+memory_idle,MB,,,,,"after 1 minute idle",
+behaviour_app_stopped,text,,,,,"what was observed and recovery time",
+effort_four_copies,"steps / minutes",,,,,"count commands and manual edits",

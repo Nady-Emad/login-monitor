@@ -1,0 +1,50 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: loginmonitor
+  labels:
+    app: loginmonitor
+spec:
+  replicas: 2               # required by Stage 3; scaled to 4 later with one command
+  selector:
+    matchLabels:
+      app: loginmonitor
+  template:
+    metadata:
+      labels:
+        app: loginmonitor
+    spec:
+      containers:
+        - name: app
+          image: loginmonitor:1.0
+          imagePullPolicy: IfNotPresent     # the image is loaded into minikube, not pulled from a registry
+          ports:
+            - containerPort: 8000
+          envFrom:
+            - configMapRef:
+                name: loginmonitor-config
+          env:
+            - name: DB_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: loginmonitor-db
+                  key: DB_PASSWORD
+          readinessProbe:                   # Pod receives traffic only when the DB answers
+            httpGet:
+              path: /ready
+              port: 8000
+            initialDelaySeconds: 5
+            periodSeconds: 5
+          livenessProbe:                    # kubelet restarts the container if the process hangs
+            httpGet:
+              path: /health
+              port: 8000
+            initialDelaySeconds: 10
+            periodSeconds: 10
+          resources:
+            requests:
+              cpu: 50m
+              memory: 64Mi
+            limits:
+              cpu: 250m
+              memory: 256Mi

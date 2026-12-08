@@ -1,0 +1,50 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: loginmonitor-hybrid
+  labels:
+    app: loginmonitor-hybrid
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: loginmonitor-hybrid
+  template:
+    metadata:
+      labels:
+        app: loginmonitor-hybrid
+    spec:
+      containers:
+        - name: app
+          image: loginmonitor:1.0               # the image built in Stage 2
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8000
+          envFrom:
+            - configMapRef:
+                name: loginmonitor-hybrid-config   # DB_HOST = IP of the virtual machine
+          env:
+            - name: DB_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: loginmonitor-vm-db         # password of the PostgreSQL role on the VM
+                  key: DB_PASSWORD
+          readinessProbe:
+            httpGet:
+              path: /ready                         # becomes Ready only when the VM database answers
+              port: 8000
+            initialDelaySeconds: 5
+            periodSeconds: 5
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 8000
+            initialDelaySeconds: 10
+            periodSeconds: 10
+          resources:
+            requests:
+              cpu: 50m
+              memory: 64Mi
+            limits:
+              cpu: 250m
+              memory: 256Mi

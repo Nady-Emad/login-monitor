@@ -1,0 +1,47 @@
+# Stage 2 - two containers (app + database) on one Docker network, data in a named volume.
+# Usage:  cd stage2-containers && cp .env.example .env   (edit DB_PASSWORD)  &&  docker compose up -d --build
+name: loginmonitor
+
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: lm-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: loginmonitor
+      POSTGRES_USER: lmuser
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD in stage2-containers/.env}
+    volumes:
+      - lm-pgdata:/var/lib/postgresql/data
+    networks:
+      - lmnet
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U lmuser -d loginmonitor"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  app:
+    build: ../app
+    image: loginmonitor:1.0
+    container_name: lm-app
+    restart: unless-stopped
+    environment:
+      DB_HOST: db
+      DB_PORT: "5432"
+      DB_NAME: loginmonitor
+      DB_USER: lmuser
+      DB_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD in stage2-containers/.env}
+    ports:
+      - "8082:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - lmnet
+
+volumes:
+  lm-pgdata:
+
+networks:
+  lmnet:

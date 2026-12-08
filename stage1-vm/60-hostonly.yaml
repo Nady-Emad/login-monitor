@@ -1,0 +1,11 @@
+# Static IP for the VM's SECOND network adapter (VirtualBox host-only network).
+# Copy to /etc/netplan/60-hostonly.yaml inside the VM, then:
+#   sudo chmod 600 /etc/netplan/60-hostonly.yaml && sudo netplan apply
+# First find the real interface name with:  ip -br a   (often enp0s8 for adapter 2)
+network:
+  version: 2
+  ethernets:
+    enp0s8:
+      dhcp4: false
+      addresses:
+        - 192.168.56.10/24

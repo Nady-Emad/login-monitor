@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: loginmonitor-hybrid-config
+data:
+  # IP address of the Stage 1 virtual machine (host-only adapter). EDIT if yours is different.
+  DB_HOST: "192.168.56.10"
+  DB_PORT: "5432"
+  DB_NAME: loginmonitor
+  DB_USER: lmuser
+  FAIL_THRESHOLD: "5"
+  WINDOW_MINUTES: "10"
+  TRUST_PROXY_HEADERS: "0"
