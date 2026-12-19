@@ -19,6 +19,7 @@ Fixed values used below (from the repository, change only if the live setup diff
 
 | # | Check | Command | Depends on | Status |
 |---|-------|---------|------------|--------|
+| A0 | The VM and minikube run on the **same** laptop, or the minikube host can route to the VM's host-only network. The repo assumes VirtualBox `192.168.56.0/24`. Mohamed's laptop (checked 2026-12-20) has VMware host-only `192.168.78.0/24` and no VirtualBox, and `192.168.56.10` did not answer. If the VM runs on VMware, update `DB_HOST` in `hybrid-configmap.yaml` and `ALLOWED_CIDR` in `setup_vm.sh` to the real values | `ipconfig` (host), `ip -br a` (VM) | Nady Rabie + Mohamed | NEEDS_TEAM_INPUT |
 | A1 | VM `lm-vm` running, Stage 1 app ready | `curl -s http://localhost:8081/ready` | Nady Rabie | PENDING |
 | A2 | VM has `192.168.56.10` on the host-only adapter | in VM: `ip -br a` | Nady Rabie | PENDING |
 | A3 | PostgreSQL listens on the host-only address | in VM: `sudo ss -ltnp \| grep 5432` | Nady Rabie | PENDING |
@@ -119,5 +120,5 @@ restarted (`/health` still OK, `/ready` 503), then `sudo systemctl start postgre
 | S2 | Data survives Pod deletion | `psql count(*)` on the VM **before** and **after** `kubectl delete pods -l app=loginmonitor-hybrid`, same number, new Pod names | PENDING |
 
 Save terminal output as `measurements/results-stage4-<date>.txt` (git-ignored) and screenshots under
-`docs/screenshots/` (create the folder when the first real screenshot exists). Before committing anything,
+`docs/screens/` using the naming in the documentation guide: `stage4-01-whoami.png` (S1), `stage4-02-data-survives.png` (S2). Before committing anything,
 check that no password, Secret value or `.env` content is visible.

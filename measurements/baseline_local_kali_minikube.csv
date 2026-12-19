@@ -3,4 +3,4 @@ time_to_start,vm,20.587,,,,seconds,"Kali VM boot (Mohamed's laptop)",BASELINE_ON
 disk_footprint,vm,25G,25G,25G,25G,GB,"Kali /dev/sda1 df -h (33% of 79G)",BASELINE_ONLY,"Kali root filesystem, NOT the lm-vm .vdi; raw df output not saved"
 disk_footprint,containers,1.89GB,,,,GB,"kicbase (minikube node image) disk usage",BASELINE_ONLY,"minikube node image, NOT loginmonitor:1.0 + postgres:16-alpine"
 ram_idle,vm,1.0Gi,1.0Gi,1.0Gi,1.0Gi,GiB,"Kali free -h",BASELINE_ONLY,"Kali desktop VM, NOT idle lm-vm; free -h rounds to 0.1Gi"
-ram_idle,containers,1.124GiB,1.126GiB,1.124GiB,1.124GiB,GiB,"docker stats on the minikube container",BASELINE_ONLY,"whole minikube node container, NOT lm-app + lm-db"
+ram_idle,containers,1.124GiB,1.126GiB,1.124GiB,1.124GiB,GiB,"docker stats on the minikube container",BASELINE_ONLY,"whole minikube node container, NOT lm-app + lm-db; on 2026-12-20 that node also ran an unrelated nginx-dep Deployment (5 replicas), which is included in this figure"

@@ -12,7 +12,7 @@ memory_idle,containers,,,,,MB,PENDING,Esraa + Mohamed,docker stats MemUsage lm-a
 memory_idle,kubernetes,,,,,MB,PENDING,Omar + Mohamed,kubectl top pods (app + postgres) after 1 min idle; also minikube ssh -- free -m node total
 memory_idle,hybrid,,,,,MB,PENDING,Mohamed,kubectl top pods -l app=loginmonitor-hybrid + free -m on VM
 recovery_time,vm,,,,,seconds,PENDING,Nady Rabie + Mohamed,pkill -9 -f gunicorn until /ready 200 again (systemd Restart=on-failure); also record systemctl stop behaviour
-recovery_time,containers,,,,,seconds,PENDING,Esraa + Mohamed,docker kill lm-app until /ready 200 again (restart policy); also record docker stop behaviour
+recovery_time,containers,,,,,seconds,PENDING,Esraa + Mohamed,"docker exec lm-app kill 1 until /ready 200 again (restart policy unless-stopped); docker stop or docker kill count as a manual stop, so record that behaviour separately"
 recovery_time,kubernetes,,,,,seconds,PENDING,Omar + Mohamed,kubectl delete pod <one> until deployment back to 2/2 Ready; record whether Service kept answering
 recovery_time,hybrid,,,,,seconds,PENDING,Mohamed,kubectl delete pods -l app=loginmonitor-hybrid until 2/2 Ready; /api/stats total unchanged
 effort_four_copies_steps,vm,,,,,commands+manual_edits,PENDING,Nady Rabie + Mohamed,"clonevm x3 + unique host-only IP + NAT ports per clone; count commands, manual edits, minutes"

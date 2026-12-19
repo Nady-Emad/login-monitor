@@ -66,7 +66,7 @@ Definition: from the failure action until `/ready` returns 200 again (or the Dep
 | Model | Failure action | Run 1 | Run 2 | Run 3 | Median | Observed behaviour (write what happened) |
 |-------|----------------|------:|------:|------:|-------:|------------------------------------------|
 | VM | `sudo pkill -9 -f gunicorn` | | | | | |
-| Containers | `docker kill lm-app` | | | | | |
+| Containers | `docker exec lm-app kill 1` (process exits; restart policy applies) | | | | | |
 | Kubernetes | `kubectl delete pod <one>` | | | | | |
 | Hybrid | `kubectl delete pods -l app=loginmonitor-hybrid` | | | | | |
 
