@@ -8,6 +8,7 @@
 
 No new application code: only `DB_HOST` and the password change.
 Host URL used in this guide: **http://localhost:8084** (via `kubectl port-forward`).
+Step-by-step checklist, `/whoami` checks and the before/after persistence test: [`INTEGRATION_CHECKLIST.md`](INTEGRATION_CHECKLIST.md).
 
 ## 0. Prerequisites
 
