@@ -4,6 +4,8 @@ Rules for honest numbers: run each measurement **3 times**, write the median, st
 and write the **definition** you used in the report. Never copy numbers from the internet. Save raw output in
 `measurements/results-*.txt` (git-ignored) and paste the summary into `results_template.csv`.
 
+Table 7 structure: [`TABLE7.md`](TABLE7.md). Type the 3 runs into `results_raw.csv`, then `python3 measurements/fill_medians.py`.
+
 `measure.py` helps with timing: `ready URL` (seconds until `/ready` is 200), `down URL` (seconds until `/health`
 fails), `probe URL --n 20` (which instance answered).
 
